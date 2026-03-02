@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Water Quality Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <nav class="navbar">
+        <div class="logo">AQUA<span>AI</span></div>
+        <div class="nav-links">
+            <a href="/" class="active">Predictor</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <h1>Predict Water Potability</h1>
+            <p>Ensure safe drinking water using our advanced machine learning estimator.</p>
+        </header>
+
+        <section class="predictor-section">
+            <form id="prediction-form" class="glass-form">
+                <div class="grid-layout">
+                    <div class="input-group">
+                        <label for="ph">pH Level (0-14)</label>
+                        <input type="number" step="any" id="ph" name="ph" min="0" max="14" required
+                            placeholder="e.g. 7.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="Hardness">Hardness (mg/L)</label>
+                        <input type="number" step="any" id="Hardness" name="Hardness" min="0" max="500" required
+                            placeholder="e.g. 200.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="Solids">Solids (TDS mg/L)</label>
+                        <input type="number" step="any" id="Solids" name="Solids" min="0" max="100000" required
+                            placeholder="e.g. 20000.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="Chloramines">Chloramines (ppm)</label>
+                        <input type="number" step="any" id="Chloramines" name="Chloramines" min="0" max="25" required
+                            placeholder="e.g. 7.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="Sulfate">Sulfate (mg/L)</label>
+                        <input type="number" step="any" id="Sulfate" name="Sulfate" min="0" max="600" required
+                            placeholder="e.g. 333.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="Conductivity">Conductivity (μS/cm)</label>
+                        <input type="number" step="any" id="Conductivity" name="Conductivity" min="0" max="2000"
+                            required placeholder="e.g. 426.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="Organic_carbon">Organic Carbon (ppm)</label>
+                        <input type="number" step="any" id="Organic_carbon" name="Organic_carbon" min="0" max="50"
+                            required placeholder="e.g. 14.2">
+                    </div>
+                    <div class="input-group">
+                        <label for="Trihalomethanes">Trihalomethanes (μg/L)</label>
+                        <input type="number" step="any" id="Trihalomethanes" name="Trihalomethanes" min="0" max="200"
+                            required placeholder="e.g. 66.3">
+                    </div>
+                    <div class="input-group">
+                        <label for="Turbidity">Turbidity (NTU)</label>
+                        <input type="number" step="any" id="Turbidity" name="Turbidity" min="0" max="15" required
+                            placeholder="e.g. 3.9">
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span>Analyze Water Quality</span>
+                </button>
+            </form>
+
+            <div id="result-container" class="result-container hidden">
+                <div class="result-card">
+                    <h2 id="result-title">Result</h2>
+                    <div class="confidence-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="confidence-circle" stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="confidence-text">
+                            <span id="confidence-val">0</span>%
+                        </div>
+                    </div>
+                    <p id="result-desc"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Designed & Developed By Diya Patel, Mahi Patel, Moxa Patel, Vensi Patel</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

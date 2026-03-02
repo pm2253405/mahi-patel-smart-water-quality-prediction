@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Water Quality Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <nav class="navbar">
+        <div class="logo">AQUA<span>AI</span></div>
+        <div class="nav-links">
+            <a href="/">Predictor</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <h1>Model Performance & Visualizations</h1>
+            <p>Insights derived directly from the Water Potability dataset.</p>
+        </header>
+
+        <section class="glass-panel" style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Optimal Water Quality Parameters</h2>
+            <div class="table-responsive">
+                <table class="styled-table" style="text-align: center;">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;">Parameter</th>
+                            <th style="text-align: center;">Safe Range (WHO Guidelines)</th>
+                            <th style="text-align: center;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>pH Level</strong></td>
+                            <td class="text-success">6.5 - 8.5</td>
+                            <td>Measure of acid/base balance in water.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hardness</strong></td>
+                            <td class="text-success">&lt; 200 mg/L</td>
+                            <td>Capacity of water to precipitate soap caused by Calcium and Magnesium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Solids (TDS)</strong></td>
+                            <td class="text-success">&lt; 1000 mg/L</td>
+                            <td>Total Dissolved Solids (minerals, salts, metals) in water.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chloramines</strong></td>
+                            <td class="text-success">&lt; 4 ppm</td>
+                            <td>Amount of Chloramines used as a disinfectant in water.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sulfate</strong></td>
+                            <td class="text-success">&lt; 250 mg/L</td>
+                            <td>Amount of Sulfates naturally occurring in minerals, soil, and rocks.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conductivity</strong></td>
+                            <td class="text-success">&lt; 400 μS/cm</td>
+                            <td>Electrical conductivity indicating the amount of dissolved ionic matter.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Organic Carbon</strong></td>
+                            <td class="text-success">&lt; 2 mg/L</td>
+                            <td>Total Organic Carbon in pure water.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trihalomethanes</strong></td>
+                            <td class="text-success">&lt; 80 μg/L</td>
+                            <td>Chemicals found in water treated with chlorine.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Turbidity</strong></td>
+                            <td class="text-success">&lt; 5 NTU</td>
+                            <td>Measure of light-emitting properties of water and the test of absolute water clarity.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {% if metrics %}
+        <section class="metrics-section glass-panel">
+            <h2>Model Comparison</h2>
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in metrics %}
+                        <tr>
+                            <td>{{ row.Model }}</td>
+                            <td>{{ "%.2f"|format(row.Accuracy * 100) }}%</td>
+                            <td>{{ "%.2f"|format(row.Precision * 100) }}%</td>
+                            <td>{{ "%.2f"|format(row.Recall * 100) }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="charts-section">
+            <div class="chart-card glass-panel">
+                <h3>Target Distribution</h3>
+                <img src="{{ url_for('static', filename='images/target_distribution.png') }}"
+                    alt="Target Distribution" />
+            </div>
+
+            <div class="chart-card glass-panel">
+                <h3>Feature Correlation</h3>
+                <img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}"
+                    alt="Correlation Heatmap" />
+            </div>
+
+            <div class="chart-card glass-panel" style="grid-column: 1 / -1;">
+                <h3>Missing Data Analysis</h3>
+                <img src="{{ url_for('static', filename='images/missing_values.png') }}" alt="Missing Values" />
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Designed & Developed By Diya Patel, Mahi Patel, Moxa Patel, Vensi Patel</p>
+    </footer>
+</body>
+
+</html>
